@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+.data/
+*.tsbuildinfo
+.playwright-cli/
+*-audit.png
+test-results/

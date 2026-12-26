@@ -1,0 +1,23 @@
+/* Let admin controls wrap rather than force a wider mobile viewport. */
+@media (max-width: 720px) {
+  .admin-shell .topbar {
+    flex-wrap: wrap;
+  }
+  .admin-shell .topbar-right {
+    margin-left: auto;
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+  .admin-shell .heading-actions {
+    flex-wrap: wrap;
+  }
+  .admin-shell .heading-actions .button {
+    flex: 1 1 auto;
+  }
+  .admin-shell .form-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .admin-shell .modal-dialog {
+    max-width: calc(100vw - 24px);
+  }
+}

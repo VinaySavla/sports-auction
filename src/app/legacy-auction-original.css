@@ -1,0 +1,725 @@
+/* Last year’s UpdatePage.jsx CSS, scoped only; original auction presentation. */
+
+        .legacy-auction .update-page {
+          width: 100%;
+          min-height: 100vh;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: flex-start;
+          background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+          padding: 4px;
+          position: relative;
+          overflow: hidden;
+          gap: 4px;
+        }
+
+        .legacy-auction .update-page::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background-size: contain;
+          background-position: center;
+          background-repeat: no-repeat;
+          opacity: 0.05;
+          z-index: 0;
+        }
+
+        .legacy-auction .teams-container {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 8px;
+          width: 100%;
+          z-index: 1;
+        }
+
+        .legacy-auction .teams-row {
+          display: flex;
+          flex-wrap: nowrap;
+          justify-content: center;
+          gap: 10px;
+          width: 100%;
+          max-width: 1600px;
+          z-index: 1;
+          padding: 2px;
+        }
+
+        .legacy-auction .team-stat-card {
+          display: flex;
+          align-items: center;
+          background: rgba(255, 255, 255, 0.95);
+          border-radius: 12px;
+          padding: 14px 18px;
+          box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+          gap: 14px;
+          min-width: 220px;
+          flex: 0 1 auto;
+        }
+
+        .legacy-auction .team-logo-container {
+          width: 70px;
+          height: 70px;
+          flex-shrink: 0;
+        }
+
+        .legacy-auction .team-logo-small {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+        }
+
+        .legacy-auction .team-stat-info {
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+        }
+
+        .legacy-auction .team-name-small {
+          font-size: 16px;
+          font-weight: 700;
+          color: #1e3a8a;
+          margin: 0;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          max-width: 140px;
+        }
+
+        .legacy-auction .stat-row {
+          display: flex;
+          gap: 6px;
+          align-items: center;
+        }
+
+        .legacy-auction .stat-label {
+          font-size: 13px;
+          color: #6b7280;
+          font-weight: 500;
+        }
+
+        .legacy-auction .stat-value {
+          font-size: 14px;
+          font-weight: 700;
+          color: #1f2937;
+        }
+
+        .legacy-auction .stat-value.highlight {
+          color: #059669;
+        }
+
+        .legacy-auction .player-card-container {
+          position: relative;
+          z-index: 1;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 100%;
+          max-width: min(55vh * (1920 / 1440), 90vw);
+          aspect-ratio: 1920 / 1440;
+          margin: 2px 0;
+        }
+
+        .legacy-auction .player-card-image {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+          border-radius: 12px;
+          box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .legacy-auction .player-number-badge {
+          position: absolute;
+          top: 10px;
+          right: 10px;
+          background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+          color: #1e3a8a;
+          font-size: 28px;
+          font-weight: 900;
+          padding: 8px 20px;
+          border-radius: 10px;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+          z-index: 5;
+        }
+
+        /* Start Screen */
+        .legacy-auction .start-screen {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          min-height: 50vh;
+          z-index: 1;
+        }
+
+        .legacy-auction .start-button {
+          padding: 24px 60px;
+          font-size: 28px;
+          font-weight: 700;
+          color: white;
+          background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+          border: none;
+          border-radius: 16px;
+          cursor: pointer;
+          box-shadow: 0 8px 32px rgba(5, 150, 105, 0.4);
+          transition: all 0.3s ease;
+          text-transform: uppercase;
+          letter-spacing: 2px;
+        }
+
+        .legacy-auction .start-button:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 12px 40px rgba(5, 150, 105, 0.5);
+        }
+
+        .legacy-auction .start-button:active {
+          transform: translateY(0);
+        }
+
+        /* Drawing Animation */
+        .legacy-auction .drawing-number {
+          font-size: 120px;
+          font-weight: 900;
+          color: #fbbf24;
+          text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3);
+          animation: pulse 0.1s ease-in-out infinite;
+          z-index: 1;
+        }
+
+        @keyframes pulse {
+          0%, 100% { transform: scale(1); }
+          50% { transform: scale(1.05); }
+        }
+
+        /* Action Buttons */
+        .legacy-auction .action-buttons {
+          display: flex;
+          gap: 20px;
+          z-index: 1;
+          margin: 8px 0;
+        }
+
+        .legacy-auction .action-btn {
+          padding: 16px 40px;
+          font-size: 20px;
+          font-weight: 700;
+          border: none;
+          border-radius: 12px;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          text-transform: uppercase;
+          letter-spacing: 1px;
+        }
+
+        .legacy-auction .action-btn:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+
+        .legacy-auction .sold-btn {
+          background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+          color: white;
+          box-shadow: 0 4px 16px rgba(5, 150, 105, 0.4);
+        }
+
+        .legacy-auction .sold-btn:hover:not(:disabled) {
+          transform: translateY(-2px);
+          box-shadow: 0 6px 20px rgba(5, 150, 105, 0.5);
+        }
+
+        .legacy-auction .unsold-btn {
+          background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+          color: white;
+          box-shadow: 0 4px 16px rgba(220, 38, 38, 0.4);
+        }
+
+        .legacy-auction .unsold-btn:hover:not(:disabled) {
+          transform: translateY(-2px);
+          box-shadow: 0 6px 20px rgba(220, 38, 38, 0.5);
+        }
+
+        /* Stamp Animation */
+        .legacy-auction .stamp-overlay {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%) rotate(-15deg) scale(0);
+          font-size: 80px;
+          font-weight: 900;
+          text-transform: uppercase;
+          padding: 20px 40px;
+          border: 8px solid;
+          border-radius: 12px;
+          z-index: 10;
+          animation: stampIn 0.5s ease-out forwards;
+          pointer-events: none;
+        }
+
+        .legacy-auction .stamp-sold {
+          color: #059669;
+          border-color: #059669;
+          background: rgba(255, 255, 255, 0.95);
+        }
+
+        .legacy-auction .stamp-unsold {
+          color: #dc2626;
+          border-color: #dc2626;
+          background: rgba(255, 255, 255, 0.95);
+        }
+
+        @keyframes stampIn {
+          0% {
+            transform: translate(-50%, -50%) rotate(-15deg) scale(0);
+            opacity: 0;
+          }
+          50% {
+            transform: translate(-50%, -50%) rotate(-15deg) scale(1.2);
+            opacity: 1;
+          }
+          100% {
+            transform: translate(-50%, -50%) rotate(-15deg) scale(1);
+            opacity: 1;
+          }
+        }
+
+        /* Status Info */
+        .legacy-auction .status-info {
+          display: flex;
+          gap: 20px;
+          z-index: 1;
+          background: rgba(255, 255, 255, 0.9);
+          padding: 10px 20px;
+          border-radius: 10px;
+          margin-bottom: 8px;
+        }
+
+        .legacy-auction .status-item {
+          font-size: 14px;
+          font-weight: 600;
+          color: #1e3a8a;
+        }
+
+        .legacy-auction .status-item span {
+          color: #059669;
+        }
+
+        .legacy-auction .unsold-phase-badge {
+          background: #fbbf24;
+          color: #1e3a8a;
+          padding: 8px 16px;
+          border-radius: 8px;
+          font-weight: 700;
+          font-size: 16px;
+          z-index: 1;
+          animation: blink 1s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0.7; }
+        }
+
+        .legacy-auction .auction-complete {
+          font-size: 48px;
+          font-weight: 900;
+          color: #fbbf24;
+          text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3);
+          z-index: 1;
+        }
+
+        .legacy-auction .auction-complete-container {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 20px;
+          z-index: 1;
+        }
+
+        .legacy-auction .complete-actions {
+          display: flex;
+          gap: 16px;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        .legacy-auction .complete-btn {
+          padding: 14px 28px;
+          font-size: 16px;
+          font-weight: 700;
+          border: none;
+          border-radius: 10px;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          text-transform: uppercase;
+          letter-spacing: 1px;
+        }
+
+        .legacy-auction .restart-btn {
+          background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+          color: white;
+          box-shadow: 0 4px 16px rgba(99, 102, 241, 0.4);
+        }
+
+        .legacy-auction .restart-btn:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+        }
+
+        .legacy-auction .reauction-btn {
+          background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+          color: #1e3a8a;
+          box-shadow: 0 4px 16px rgba(245, 158, 11, 0.4);
+        }
+
+        .legacy-auction .reauction-btn:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 6px 20px rgba(245, 158, 11, 0.5);
+        }
+
+        /* Side Panels */
+        .legacy-auction .side-panels-container {
+          position: fixed;
+          top: 120px;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          pointer-events: none;
+          z-index: 2;
+        }
+
+        .legacy-auction .side-panel {
+          position: absolute;
+          top: 0;
+          width: 120px;
+          max-height: calc(100vh - 300px);
+          overflow-y: auto;
+          background: rgba(255, 255, 255, 0.95);
+          border-radius: 12px;
+          padding: 10px;
+          box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+          pointer-events: auto;
+        }
+
+        .legacy-auction .side-panel::-webkit-scrollbar {
+          width: 4px;
+        }
+
+        .legacy-auction .side-panel::-webkit-scrollbar-thumb {
+          background: #cbd5e1;
+          border-radius: 2px;
+        }
+
+        .legacy-auction .left-panel {
+          left: 10px;
+        }
+
+        .legacy-auction .right-panel {
+          right: 10px;
+        }
+
+        .legacy-auction .panel-title {
+          font-size: 12px;
+          font-weight: 700;
+          color: #1e3a8a;
+          text-align: center;
+          margin-bottom: 8px;
+          padding-bottom: 6px;
+          border-bottom: 2px solid #e5e7eb;
+        }
+
+        .legacy-auction .panel-numbers {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 4px;
+          justify-content: center;
+        }
+
+        .legacy-auction .number-chip {
+          font-size: 11px;
+          font-weight: 700;
+          padding: 4px 8px;
+          border-radius: 6px;
+          min-width: 32px;
+          text-align: center;
+        }
+
+        .legacy-auction .number-chip.sold {
+          background: #dcfce7;
+          color: #059669;
+        }
+
+        .legacy-auction .number-chip.unsold {
+          background: #fee2e2;
+          color: #dc2626;
+        }
+
+        .legacy-auction .number-chip.pending {
+          background: #fef3c7;
+          color: #d97706;
+        }
+
+        .legacy-auction .panel-count {
+          font-size: 10px;
+          color: #6b7280;
+          text-align: center;
+          margin-top: 6px;
+        }
+
+        .legacy-auction .reset-btn {
+          padding: 8px 16px;
+          font-size: 12px;
+          font-weight: 600;
+          background: #6b7280;
+          color: white;
+          border: none;
+          border-radius: 6px;
+          cursor: pointer;
+          transition: all 0.2s ease;
+        }
+
+        .legacy-auction .reset-btn:hover {
+          background: #4b5563;
+        }
+
+        /* Tablet view - 3 cards per row */
+        @media (max-width: 1024px) {
+          .legacy-auction .side-panel {
+            width: 100px;
+            padding: 8px;
+          }
+
+          .legacy-auction .panel-title {
+            font-size: 11px;
+          }
+
+          .legacy-auction .number-chip {
+            font-size: 10px;
+            padding: 3px 6px;
+            min-width: 28px;
+          }
+
+          .legacy-auction .teams-row {
+            flex-wrap: wrap;
+            gap: 8px;
+          }
+
+          .legacy-auction .team-stat-card {
+            padding: 12px 14px;
+            min-width: 200px;
+            gap: 12px;
+            flex: 0 1 calc(33.33% - 16px);
+            max-width: calc(33.33% - 16px);
+          }
+
+          .legacy-auction .team-logo-container {
+            width: 55px;
+            height: 55px;
+          }
+
+          .legacy-auction .team-name-small {
+            font-size: 14px;
+            max-width: 120px;
+          }
+
+          .legacy-auction .stat-label {
+            font-size: 11px;
+          }
+
+          .legacy-auction .stat-value {
+            font-size: 12px;
+          }
+
+          .legacy-auction .player-card-container {
+            max-width: min(45vh * (1920 / 1440), 85vw);
+          }
+
+          .legacy-auction .player-number-badge {
+            font-size: 22px;
+            padding: 6px 16px;
+          }
+
+          .legacy-auction .drawing-number {
+            font-size: 80px;
+          }
+
+          .legacy-auction .stamp-overlay {
+            font-size: 60px;
+            padding: 15px 30px;
+          }
+        }
+
+        /* Mobile view - 2 cards per row */
+        @media (max-width: 768px) {
+          .legacy-auction .side-panels-container {
+            position: relative;
+            top: auto;
+            left: auto;
+            right: auto;
+            bottom: auto;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            pointer-events: auto;
+            margin-bottom: 8px;
+          }
+
+          .legacy-auction .side-panel {
+            position: relative;
+            width: 45%;
+            max-width: 160px;
+            max-height: 120px;
+            left: auto;
+            right: auto;
+          }
+
+          .legacy-auction .update-page {
+            padding: 3px;
+            gap: 3px;
+          }
+
+          .legacy-auction .teams-row {
+            gap: 6px;
+          }
+
+          .legacy-auction .team-stat-card {
+            padding: 10px 12px;
+            min-width: 160px;
+            gap: 10px;
+            border-radius: 10px;
+            flex: 0 1 calc(50% - 12px);
+            max-width: calc(50% - 12px);
+          }
+
+          .legacy-auction .team-logo-container {
+            width: 48px;
+            height: 48px;
+          }
+
+          .legacy-auction .team-name-small {
+            font-size: 12px;
+            max-width: 100px;
+          }
+
+          .legacy-auction .stat-label {
+            font-size: 10px;
+          }
+
+          .legacy-auction .stat-value {
+            font-size: 11px;
+          }
+
+          .legacy-auction .player-card-container {
+            max-width: min(40vh * (1920 / 1440), 90vw);
+          }
+
+          .legacy-auction .player-number-badge {
+            font-size: 18px;
+            padding: 5px 12px;
+            top: 8px;
+            right: 8px;
+          }
+
+          .legacy-auction .action-buttons {
+            gap: 12px;
+          }
+
+          .legacy-auction .action-btn {
+            padding: 12px 24px;
+            font-size: 16px;
+          }
+
+          .legacy-auction .drawing-number {
+            font-size: 60px;
+          }
+
+          .legacy-auction .stamp-overlay {
+            font-size: 40px;
+            padding: 10px 20px;
+            border-width: 5px;
+          }
+
+          .legacy-auction .start-button {
+            padding: 18px 40px;
+            font-size: 22px;
+          }
+
+          .legacy-auction .status-info {
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            padding: 8px 12px;
+          }
+
+          .legacy-auction .status-item {
+            font-size: 12px;
+          }
+        }
+
+        /* Small mobile - 2 cards per row, smaller */
+        @media (max-width: 480px) {
+          .legacy-auction .teams-row {
+            gap: 4px;
+          }
+
+          .legacy-auction .team-stat-card {
+            padding: 8px 10px;
+            min-width: 140px;
+            border-radius: 8px;
+            gap: 8px;
+            flex: 0 1 calc(50% - 8px);
+            max-width: calc(50% - 8px);
+          }
+
+          .legacy-auction .team-logo-container {
+            width: 40px;
+            height: 40px;
+          }
+
+          .legacy-auction .team-name-small {
+            font-size: 11px;
+            max-width: 80px;
+          }
+
+          .legacy-auction .stat-label {
+            font-size: 9px;
+          }
+
+          .legacy-auction .stat-value {
+            font-size: 10px;
+          }
+
+          .legacy-auction .player-card-container {
+            max-width: min(35vh * (1920 / 1440), 92vw);
+          }
+
+          .legacy-auction .player-number-badge {
+            font-size: 14px;
+            padding: 4px 10px;
+            top: 5px;
+            right: 5px;
+            border-radius: 6px;
+          }
+
+          .legacy-auction .action-btn {
+            padding: 10px 20px;
+            font-size: 14px;
+          }
+
+          .legacy-auction .drawing-number {
+            font-size: 50px;
+          }
+
+          .legacy-auction .stamp-overlay {
+            font-size: 30px;
+            padding: 8px 16px;
+            border-width: 4px;
+          }
+
+          .legacy-auction .start-button {
+            padding: 14px 30px;
+            font-size: 18px;
+          }
+        }

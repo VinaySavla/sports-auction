@@ -1,0 +1,990 @@
+
+/* PlayersPage.jsx */
+
+.legacy-public .legacy-players-view .all-players-page {
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.legacy-public .legacy-players-view .page-title {
+  text-align: center;
+  font-size: 28px;
+  color: #333;
+  margin-bottom: 24px;
+  font-weight: bold;
+}
+
+.legacy-public .legacy-players-view .gender-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.legacy-public .legacy-players-view .gender-tab {
+  padding: 12px 32px;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.legacy-public .legacy-players-view .gender-tab.active {
+  background: #2563eb;
+  color: white;
+  transform: scale(1.05);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.legacy-public .legacy-players-view .gender-tab.inactive {
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.legacy-public .legacy-players-view .gender-tab:hover:not(.active) {
+  background: #e5e7eb;
+}
+
+.legacy-public .legacy-players-view .players-count {
+  text-align: center;
+  color: #666;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.legacy-public .legacy-players-view .players-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.legacy-public .legacy-players-view .player-card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  text-align: center;
+}
+
+.legacy-public .legacy-players-view .player-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.legacy-public .legacy-players-view .player-photo-container {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #e5e7eb;
+}
+
+.legacy-public .legacy-players-view .player-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.legacy-public .legacy-players-view .player-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.legacy-public .legacy-players-view .player-category {
+  font-size: 12px;
+  color: #666;
+  margin-top: 4px;
+  padding: 4px 8px;
+  background: #f3f4f6;
+  border-radius: 12px;
+  display: inline-block;
+}
+
+.legacy-public .legacy-players-view .loading-container,
+.legacy-public .legacy-players-view .error-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  font-size: 16px;
+  color: #666;
+}
+
+.legacy-public .legacy-players-view .error-container {
+  color: #ef4444;
+}
+
+@media (max-width: 768px) {
+  .legacy-public .legacy-players-view .all-players-page {
+    padding: 12px;
+  }
+
+  .legacy-public .legacy-players-view .page-title {
+    font-size: 22px;
+  }
+
+  .legacy-public .legacy-players-view .gender-tabs {
+    gap: 10px;
+  }
+
+  .legacy-public .legacy-players-view .gender-tab {
+    padding: 10px 24px;
+    font-size: 14px;
+  }
+
+  .legacy-public .legacy-players-view .players-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+  }
+
+  .legacy-public .legacy-players-view .player-card {
+    padding: 12px;
+  }
+
+  .legacy-public .legacy-players-view .player-photo-container {
+    width: 90px;
+    height: 90px;
+  }
+
+  .legacy-public .legacy-players-view .player-name {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .legacy-public .legacy-players-view .players-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .legacy-public .legacy-players-view .player-photo-container {
+    width: 80px;
+    height: 80px;
+  }
+
+  .legacy-public .legacy-players-view .player-name {
+    font-size: 13px;
+  }
+
+  .legacy-public .legacy-players-view .player-category {
+    font-size: 11px;
+  }
+}
+
+/* SoldPlayersPage.jsx */
+
+.legacy-public .legacy-sold-view .players-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+.legacy-public .legacy-sold-view .gender-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.legacy-public .legacy-sold-view .gender-tab {
+  padding: 12px 32px;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.legacy-public .legacy-sold-view .gender-tab.active {
+  background: #2563eb;
+  color: white;
+  transform: scale(1.05);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.legacy-public .legacy-sold-view .gender-tab.inactive {
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.legacy-public .legacy-sold-view .gender-tab:hover:not(.active) {
+  background: #e5e7eb;
+}
+
+.legacy-public .legacy-sold-view .players-card {
+  width: 100%;
+  max-width: 800px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+}
+
+.legacy-public .legacy-sold-view .players-title {
+  text-align: center;
+  font-size: 24px;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.legacy-public .legacy-sold-view .players-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.legacy-public .legacy-sold-view .players-table th,
+.legacy-public .legacy-sold-view .players-table td {
+  text-align: left;
+  padding: 10px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+}
+
+.legacy-public .legacy-sold-view .players-table th {
+  background-color: #f9f9f9;
+  font-weight: bold;
+}
+
+.legacy-public .legacy-sold-view .players-table tbody tr:nth-child(odd) {
+  background-color: #f9f9f9;
+}
+
+.legacy-public .legacy-sold-view .players-table td {
+  vertical-align: middle !important;
+}
+
+.legacy-public .legacy-sold-view .player-photo {
+  height: 80px;
+  width: 80px;
+  object-fit: cover;
+  margin: 0 auto;
+  display: block;
+}
+
+/* UnsoldPlayersPage.jsx */
+
+.legacy-public .legacy-unsold-view .players-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+.legacy-public .legacy-unsold-view .gender-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.legacy-public .legacy-unsold-view .gender-tab {
+  padding: 12px 32px;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.legacy-public .legacy-unsold-view .gender-tab.active {
+  background: #2563eb;
+  color: white;
+  transform: scale(1.05);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.legacy-public .legacy-unsold-view .gender-tab.inactive {
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.legacy-public .legacy-unsold-view .gender-tab:hover:not(.active) {
+  background: #e5e7eb;
+}
+
+.legacy-public .legacy-unsold-view .players-card {
+  width: 100%;
+  max-width: 800px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+}
+
+.legacy-public .legacy-unsold-view .players-title {
+  text-align: center;
+  font-size: 24px;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.legacy-public .legacy-unsold-view .players-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.legacy-public .legacy-unsold-view .players-table th,
+.legacy-public .legacy-unsold-view .players-table td {
+  text-align: left;
+  padding: 10px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+}
+
+.legacy-public .legacy-unsold-view .players-table th {
+  background-color: #f9f9f9;
+  font-weight: bold;
+}
+
+.legacy-public .legacy-unsold-view .players-table tbody tr:nth-child(odd) {
+  background-color: #f9f9f9;
+}
+
+.legacy-public .legacy-unsold-view .player-photo {
+  height: 80px;
+  width: 80px;
+  object-fit: cover;
+  margin: 0 auto;
+  display: block;
+}
+
+/* YetToAuctionPage.jsx */
+
+.legacy-public .legacy-pending-view .players-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+.legacy-public .legacy-pending-view .gender-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.legacy-public .legacy-pending-view .gender-tab {
+  padding: 12px 32px;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.legacy-public .legacy-pending-view .gender-tab.active {
+  background: #2563eb;
+  color: white;
+  transform: scale(1.05);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.legacy-public .legacy-pending-view .gender-tab.inactive {
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.legacy-public .legacy-pending-view .gender-tab:hover:not(.active) {
+  background: #e5e7eb;
+}
+
+.legacy-public .legacy-pending-view .players-card {
+  width: 100%;
+  max-width: 800px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+}
+
+.legacy-public .legacy-pending-view .players-title {
+  text-align: center;
+  font-size: 24px;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.legacy-public .legacy-pending-view .players-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.legacy-public .legacy-pending-view .players-table th,
+.legacy-public .legacy-pending-view .players-table td {
+  text-align: left;
+  padding: 10px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+}
+
+.legacy-public .legacy-pending-view .players-table th {
+  background-color: #f9f9f9;
+  font-weight: bold;
+}
+
+.legacy-public .legacy-pending-view .players-table tbody tr:nth-child(odd) {
+  background-color: #f9f9f9;
+}
+
+.legacy-public .legacy-pending-view .player-photo {
+  height: 80px;
+  width: 80px;
+  object-fit: cover;
+  margin: 0 auto;
+  display: block;
+}
+
+/* TeamsPage.jsx */
+
+.legacy-public .legacy-teams-view .teams-page-container {
+  padding: 20px;
+}
+
+.legacy-public .legacy-teams-view .gender-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.legacy-public .legacy-teams-view .gender-tab {
+  padding: 12px 32px;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.legacy-public .legacy-teams-view .gender-tab.active {
+  background: #2563eb;
+  color: white;
+  transform: scale(1.05);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.legacy-public .legacy-teams-view .gender-tab.inactive {
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.legacy-public .legacy-teams-view .gender-tab:hover:not(.active) {
+  background: #e5e7eb;
+}
+
+.legacy-public .legacy-teams-view .teams-page {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+}
+
+.legacy-public .legacy-teams-view .team-card {
+  width: 45%;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.legacy-public .legacy-teams-view .team-header {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.legacy-public .legacy-teams-view .team-header > .legacy-owner {
+  justify-self: end;
+}
+
+@media (max-width: 600px) {
+  .legacy-public .legacy-teams-view .team-header {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  .legacy-public .legacy-teams-view .team-header > .team-name {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+}
+
+.legacy-public .legacy-teams-view .team-logo {
+  height: 100px;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+.legacy-public .legacy-teams-view .team-owner-photo {
+  height: 100px;
+  width: 100px;
+  object-fit: contain;
+  border-radius: 10%;
+  cursor: pointer;
+}
+
+.legacy-public .legacy-teams-view .team-name {
+  text-align: center;
+  font-size: 24px;
+  color: #333;
+  margin: 0;
+}
+
+.legacy-public .legacy-teams-view .team-info {
+  display: flex;
+  justify-content: space-between;
+  background-color: rgb(217, 217, 250);
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin-bottom: 10px;
+}
+
+.legacy-public .legacy-teams-view .team-info p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: bold;
+  color: #555;
+  padding: 5px 10px;
+}
+
+.legacy-public .legacy-teams-view .player-image {
+  display: block;
+  margin: 0 auto 10px;
+  height: 80px;
+  width: auto;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+.legacy-public .legacy-teams-view .team-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.legacy-public .legacy-teams-view .team-table th,
+.legacy-public .legacy-teams-view .team-table td {
+  text-align: left;
+  padding: 10px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.legacy-public .legacy-teams-view .team-table th {
+  background-color: #f9f9f9;
+  font-weight: bold;
+}
+
+.legacy-public .legacy-teams-view .team-table tbody tr:nth-child(odd) {
+  background-color: #f9f9f9;
+}
+
+.legacy-public .legacy-teams-view .modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.legacy-public .legacy-teams-view .modal-content {
+  background-color: white;
+  padding: 2px;
+  max-width: 90%;
+  max-height: 80%;
+}
+
+.legacy-public .legacy-teams-view .modal img {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 1024px) {
+  .legacy-public .legacy-teams-view .team-card {
+    width: 48%;
+  }
+}
+
+@media (max-width: 768px) {
+  .legacy-public .legacy-teams-view .teams-page {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .legacy-public .legacy-teams-view .team-card {
+    width: 90%;
+    margin-bottom: 20px;
+  }
+
+  .legacy-public .legacy-teams-view .team-info {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .legacy-public .legacy-teams-view .team-table th,
+  .legacy-public .legacy-teams-view .team-table td {
+    font-size: 12px;
+  }
+
+  .legacy-public .legacy-teams-view .player-image {
+    height: 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .legacy-public .legacy-teams-view .team-name {
+    font-size: 20px;
+  }
+
+  .legacy-public .legacy-teams-view .team-info p {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .legacy-public .legacy-teams-view .team-info-cell {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .legacy-public .legacy-teams-view .team-info-cell p {
+    margin: 0;
+  }
+}
+
+/* PlayerDetailPage.jsx */
+
+.legacy-public .legacy-detail-view .player-detail-page {
+  padding: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.legacy-public .legacy-detail-view .back-button {
+  background: #f3f4f6;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #4b5563;
+  margin-bottom: 20px;
+  transition: background 0.2s;
+}
+
+.legacy-public .legacy-detail-view .back-button:hover {
+  background: #e5e7eb;
+}
+
+.legacy-public .legacy-detail-view .player-detail-card {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.legacy-public .legacy-detail-view .player-header {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.legacy-public .legacy-detail-view .player-photo-large {
+  flex-shrink: 0;
+  width: 180px;
+  height: 180px;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.legacy-public .legacy-detail-view .player-photo-large img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s;
+}
+
+.legacy-public .legacy-detail-view .player-photo-large:hover img {
+  transform: scale(1.05);
+}
+
+.legacy-public .legacy-detail-view .player-basic-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.legacy-public .legacy-detail-view .player-name {
+  font-size: 28px;
+  font-weight: bold;
+  color: #1f2937;
+  margin: 0 0 12px 0;
+}
+
+.legacy-public .legacy-detail-view .player-tags {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.legacy-public .legacy-detail-view .tag {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.legacy-public .legacy-detail-view .gender-tag.male {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.legacy-public .legacy-detail-view .gender-tag.female {
+  background: #fce7f3;
+  color: #be185d;
+}
+
+.legacy-public .legacy-detail-view .category-tag {
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.legacy-public .legacy-detail-view .player-meta p {
+  margin: 8px 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.legacy-public .legacy-detail-view .player-meta .label {
+  font-weight: 600;
+  color: #374151;
+}
+
+.legacy-public .legacy-detail-view .stats-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.legacy-public .legacy-detail-view .stats-section {
+  background: #f9fafb;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.legacy-public .legacy-detail-view .section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0 0 16px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legacy-public .legacy-detail-view .icon {
+  font-size: 20px;
+}
+
+.legacy-public .legacy-detail-view .stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.legacy-public .legacy-detail-view .stats-grid.two-col {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.legacy-public .legacy-detail-view .stat-item {
+  background: white;
+  padding: 16px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.legacy-public .legacy-detail-view .stat-label {
+  display: block;
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.legacy-public .legacy-detail-view .stat-value {
+  display: block;
+  font-size: 20px;
+  font-weight: bold;
+  color: #1f2937;
+}
+
+.legacy-public .legacy-detail-view .stat-value.highlight {
+  color: #2563eb;
+}
+
+.legacy-public .legacy-detail-view .loading-container,
+.legacy-public .legacy-detail-view .error-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  gap: 16px;
+}
+
+.legacy-public .legacy-detail-view .error-container {
+  color: #ef4444;
+}
+
+.legacy-public .legacy-detail-view .modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  cursor: pointer;
+}
+
+.legacy-public .legacy-detail-view .modal-content {
+  background-color: white;
+  padding: 4px;
+  border-radius: 8px;
+  max-width: 90%;
+  max-height: 90%;
+}
+
+.legacy-public .legacy-detail-view .modal-content img {
+  max-width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .legacy-public .legacy-detail-view .player-detail-page {
+    padding: 12px;
+  }
+
+  .legacy-public .legacy-detail-view .player-detail-card {
+    padding: 16px;
+  }
+
+  .legacy-public .legacy-detail-view .player-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+  }
+
+  .legacy-public .legacy-detail-view .player-photo-large {
+    width: 150px;
+    height: 150px;
+  }
+
+  .legacy-public .legacy-detail-view .player-name {
+    font-size: 22px;
+  }
+
+  .legacy-public .legacy-detail-view .player-tags {
+    justify-content: center;
+  }
+
+  .legacy-public .legacy-detail-view .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .legacy-public .legacy-detail-view .stats-grid.two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .legacy-public .legacy-detail-view .stat-item {
+    padding: 12px;
+  }
+
+  .legacy-public .legacy-detail-view .stat-value {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .legacy-public .legacy-detail-view .player-photo-large {
+    width: 120px;
+    height: 120px;
+  }
+
+  .legacy-public .legacy-detail-view .player-name {
+    font-size: 20px;
+  }
+
+  .legacy-public .legacy-detail-view .section-title {
+    font-size: 16px;
+  }
+
+  .legacy-public .legacy-detail-view .stats-section {
+    padding: 12px;
+  }
+
+  .legacy-public .legacy-detail-view .stat-item {
+    padding: 10px;
+  }
+
+  .legacy-public .legacy-detail-view .stat-label {
+    font-size: 10px;
+  }
+
+  .legacy-public .legacy-detail-view .stat-value {
+    font-size: 16px;
+  }
+}

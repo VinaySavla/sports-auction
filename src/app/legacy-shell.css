@@ -1,0 +1,522 @@
+/* Layout values copied from last year's Layout, TitleSponser, NavigationTabs and Footer. */
+.legacy-public {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #fff;
+  color: #111827;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.legacy-public :where(h1, h2, h3, p, button, a, input, table, th, td, small) {
+  font-family: inherit;
+  letter-spacing: normal;
+}
+.legacy-public h1,
+.legacy-public h2,
+.legacy-public h3 {
+  color: inherit;
+}
+.legacy-header {
+  background: #fff;
+  color: #1e3a8a;
+  padding: 16px 0;
+  box-shadow: 0 4px 8px #00000026;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  font-family: Arial, sans-serif;
+}
+.legacy-header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.legacy-header-inner > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.legacy-header img {
+  height: 56px;
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.3s;
+}
+.legacy-header img:hover {
+  transform: scale(1.1);
+}
+.legacy-header p {
+  margin: 8px 0 0;
+  font-weight: 700;
+  font-size: 14px;
+}
+.legacy-header h1 {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.33;
+}
+.legacy-sponsor {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(115deg, #0b2149, #123575 64%, #1c4b93);
+  color: #fff;
+  padding: clamp(26px, 5vw, 64px) clamp(20px, 5vw, 64px);
+  width: 100%;
+}
+.legacy-sponsor-background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+.legacy-sponsor-background img {
+  object-fit: contain;
+  opacity: 0.13;
+}
+.legacy-sponsor-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 76px);
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.legacy-sponsor-presenter {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #e5edff;
+  font-size: clamp(13px, 1.5vw, 17px);
+  font-weight: 700;
+}
+.legacy-sponsor-presenter p {
+  margin: 0;
+}
+.legacy-sponsor-presenter img {
+  flex: 0 0 auto;
+  width: clamp(62px, 7vw, 84px);
+  height: clamp(62px, 7vw, 84px);
+  padding: 6px;
+  border-radius: 12px;
+  background: #f7f9ff;
+  object-fit: contain;
+}
+.legacy-sponsor-copy h2 {
+  margin: 18px 0 22px;
+  font-size: clamp(44px, 6vw, 86px);
+  font-weight: 800;
+  line-height: .98;
+  letter-spacing: -.055em;
+}
+.legacy-sponsor-copy h2 span {
+  display: block;
+  margin-top: 7px;
+  color: #ffdd8b;
+  font-size: .72em;
+}
+.legacy-sponsor-credit {
+  margin: 0;
+  padding-left: 14px;
+  border-left: 3px solid #ffdd8b;
+  color: #e5edff;
+  font-size: clamp(13px, 1.45vw, 17px);
+  line-height: 1.35;
+}
+.legacy-sponsor-credit strong {
+  display: block;
+  margin-top: 5px;
+  color: #fff;
+  font-size: clamp(17px, 2.25vw, 27px);
+  text-wrap: balance;
+}
+.legacy-sponsor-image {
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #d9e6ff40;
+  border-radius: 14px;
+  background: #0b2149;
+  box-shadow: 0 14px 34px #06132c66;
+}
+.legacy-sponsor-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.legacy-sponsor-image figcaption {
+  padding: 9px 14px;
+  color: #ffdd8b;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.legacy-ongoing {
+  background: #eaf0fc;
+  padding: 20px clamp(16px, 5vw, 64px);
+}
+.legacy-bid-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  background: #fff;
+  border: 1px solid #dfe8f8;
+  border-radius: 12px;
+  padding: clamp(14px, 2.5vw, 24px);
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.legacy-bid-status h2 {
+  margin: 0 0 6px;
+  font-size: clamp(18px, 2.5vw, 26px);
+  line-height: 1.2;
+}
+.legacy-bid-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.legacy-bid-person .record-thumbnail {
+  --thumbnail-size: clamp(56px, 7vw, 80px);
+  flex-shrink: 0;
+}
+.legacy-bid-person a {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1e40af;
+}
+.legacy-bid-status p {
+  margin: 0;
+  font-size: 14px;
+  color: #475569;
+}
+.legacy-bid-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  background: #1e40af;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.legacy-bid-link:hover,
+.legacy-bid-link:focus-visible {
+  background: #17368e;
+}
+.legacy-content {
+  flex: 1;
+  width: 100%;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+.legacy-navigation {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 6px #0000000d;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 100%;
+  box-sizing: border-box;
+  gap: 0;
+}
+.legacy-navigation a {
+  padding: 12px 24px;
+  border-radius: 9999px;
+  border: 0;
+  cursor: pointer;
+  margin-right: 16px;
+  font-size: 16px;
+  transition: all 0.2s;
+  margin-bottom: 8px;
+  text-decoration: none;
+  display: inline-block;
+  background: #f3f4f6;
+  color: #4b5563;
+  font-weight: 400;
+}
+.legacy-navigation a.active {
+  background: #2563eb;
+  color: white;
+  transform: scale(1.05);
+  box-shadow: 0 4px 6px #0000001a;
+}
+.legacy-footer {
+  background: #1e40af;
+  color: #fff;
+  padding: 16px 12px;
+  text-align: center;
+  width: 100%;
+  font-size: 14px;
+}
+.legacy-footer > div {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  font-size: 11px;
+  margin-top: 8px;
+}
+.legacy-footer a {
+  text-decoration: underline;
+}
+.legacy-public .player-card {
+  border: 0;
+  width: auto;
+  box-shadow: 0 2px 8px #0000001a;
+}
+.legacy-avatar {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-width: 40px;
+  min-height: 40px;
+  background: #eff4ff;
+  color: #1e40af;
+  font-size: 28px;
+  font-weight: 700;
+  border-radius: inherit;
+}
+.legacy-team-logo {
+  width: 100px;
+  height: 100px;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  font-weight: 800;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  background: #f9fafb;
+}
+.legacy-owner {
+  text-align: center;
+  font-size: 14px;
+}
+.legacy-owner > p {
+  font-size: 18px;
+}
+.legacy-owner > span {
+  color: #6b7280;
+  font-size: 12px;
+}
+.legacy-public .team-info table {
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.legacy-public .team-info td {
+  padding: 0;
+  border: 0;
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+  background: none;
+}
+.legacy-public .team-info p {
+  white-space: normal;
+  min-width: 88px;
+}
+.legacy-public .legacy-teams-view .teams-page {
+  align-items: flex-start;
+}
+.legacy-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.legacy-empty {
+  padding: 24px;
+  text-align: center;
+  color: #6b7280;
+}
+.legacy-elite-label {
+  display: block;
+  font-size: 11px;
+  color: #986a13;
+  margin-top: 4px;
+}
+.legacy-offline {
+  margin: 12px auto;
+  padding: 10px 14px;
+  background: #fff4e5;
+  color: #92400e;
+  text-align: center;
+}
+.legacy-kitty.kitty-board {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 2px;
+  margin-top: 10px;
+}
+.event-screen .legacy-kitty.kitty-board-fixed {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 2px;
+  bottom: 8px;
+}
+.legacy-kitty .kitty-grid {
+  --kitty-gap: 10px;
+  gap: 8px 10px;
+}
+.legacy-kitty .team-stat-card {
+  display: flex;
+  align-items: center;
+  background: #fffffff2;
+  border-radius: 12px;
+  padding: 14px 18px;
+  box-shadow: 0 4px 16px #0003;
+  gap: 14px;
+  flex: 0 1
+    calc(
+      (100% - (var(--kitty-columns) - 1) * var(--kitty-gap)) /
+        var(--kitty-columns)
+    );
+  max-width: 260px;
+  min-width: 0;
+}
+.legacy-kitty .team-logo-container {
+  width: 70px;
+  height: 70px;
+  flex-shrink: 0;
+}
+.legacy-team-crest {
+  height: 100%;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  font-weight: 800;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+.legacy-kitty .team-stat-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.legacy-kitty .team-name-small {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 140px;
+}
+.legacy-kitty .stat-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  white-space: nowrap;
+}
+.legacy-kitty .stat-label {
+  font-size: 13px;
+  color: #6b7280;
+  font-weight: 500;
+}
+.legacy-kitty .stat-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1f2937;
+  font-variant-numeric: tabular-nums;
+}
+.legacy-kitty .stat-value.highlight {
+  color: #059669;
+}
+.legacy-elite-selected {
+  font-size: 9px;
+  color: #986a13;
+}
+@media (max-width: 1400px) {
+  .legacy-kitty .team-stat-card {
+    padding: 12px;
+    gap: 10px;
+  }
+  .legacy-kitty .team-logo-container {
+    width: 50px;
+    height: 50px;
+  }
+  .legacy-kitty .team-name-small {
+    font-size: 14px;
+  }
+  .legacy-team-crest {
+    font-size: 18px;
+  }
+}
+@media (max-width: 720px) {
+  .legacy-kitty .team-stat-card {
+    padding: 10px;
+    gap: 7px;
+    max-width: none;
+  }
+  .legacy-kitty .team-logo-container {
+    width: 36px;
+    height: 42px;
+  }
+  .legacy-kitty .team-name-small {
+    font-size: 11px;
+    max-width: 95px;
+  }
+  .legacy-kitty .stat-label {
+    font-size: 10px;
+  }
+  .legacy-kitty .stat-value {
+    font-size: 11px;
+  }
+  .legacy-team-crest {
+    font-size: 12px;
+  }
+}
+@media (max-width: 767px) {
+  .legacy-header h1 {
+    font-size: 18px;
+    line-height: 28px;
+  }
+  .legacy-sponsor-content {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 480px;
+    gap: 24px;
+  }
+  .legacy-sponsor-copy h2 {
+    font-size: clamp(44px, 10vw, 66px);
+    margin: 14px 0 16px;
+  }
+  .legacy-bid-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .legacy-public .team-info p {
+    font-size: 12px;
+  }
+  .legacy-public .team-info td {
+    min-width: 80px;
+  }
+  .legacy-table-scroll {
+    overscroll-behavior-x: contain;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .legacy-public * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

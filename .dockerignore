@@ -1,0 +1,7 @@
+.git
+.data
+.env*
+.next
+.playwright-cli
+node_modules
+*.tsbuildinfo
