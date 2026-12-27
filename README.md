@@ -35,6 +35,13 @@ DATA_DIR=/var/lib/sports-auction BACKUP_DIR=/srv/auction-backups npm run backup
 The command prints the path to a verified snapshot. `BACKUP_KEEP` controls how
 many verified snapshots to retain and defaults to 12.
 
+To recheck a trusted snapshot after copying it to another drive, run the
+checksum and SQLite integrity checks without creating a restore directory.
+
+```sh
+npm run backup -- --verify /srv/auction-backups/SNAPSHOT
+```
+
 To rehearse recovery, substitute the printed snapshot path and choose an
 absolute destination directory that does not yet exist. The restore verifies the
 snapshot, copies it into the new directory, and clears saved login sessions.

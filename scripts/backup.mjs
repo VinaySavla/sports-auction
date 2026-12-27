@@ -137,14 +137,21 @@ if (
   pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url
 ) {
   try {
-    const destination = await createBackup(
-      process.env.DATA_DIR,
-      process.env.BACKUP_DIR,
-      { keep: Number(process.env.BACKUP_KEEP || 12) },
-    );
-    console.log(
-      JSON.stringify({ event: "backup_complete", directory: destination }),
-    );
+    const args = process.argv.slice(2);
+    if (args.length === 0) {
+      const directory = await createBackup(
+        process.env.DATA_DIR,
+        process.env.BACKUP_DIR,
+        { keep: Number(process.env.BACKUP_KEEP || 12) },
+      );
+      console.log(JSON.stringify({ event: "backup_complete", directory }));
+    } else {
+      if (args.length !== 2 || args[0] !== "--verify" || !args[1])
+        throw new Error("Usage: npm run backup -- [--verify SNAPSHOT]");
+      const directory = path.resolve(args[1]);
+      await verifyBackup(directory);
+      console.log(JSON.stringify({ event: "backup_verified", directory }));
+    }
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;
