@@ -34,12 +34,21 @@ export default function LegacyPublic({
 }) {
   const [state, setState] = useState(initial);
   const [offline, setOffline] = useState(false);
+  const [playerSearch, setPlayerSearch] = useState("");
   const query = useSearchParams();
   const router = useRouter();
   const gender: Gender =
     query.get("competition") === "female" ? "female" : "male";
   const c = state.competitions.find((c) => c.id === gender)!;
   const players = state.players.filter((p) => p.competition === gender);
+  const search = playerSearch.trim().toLowerCase();
+  const searchByNumber = /^\d+$/.test(search);
+  const matchingPlayers = players.filter(
+    (player) =>
+      searchByNumber
+        ? player.number === Number(search)
+        : player.name.toLowerCase().includes(search),
+  );
   const current = players.find((p) => p.id === c.currentPlayerId)
     ?? state.players.find((p) => p.status === "current");
   const liveCompetition = state.competitions.find((competition) => competition.id === current?.competition) ?? c;
@@ -185,12 +194,20 @@ export default function LegacyPublic({
             <div className="all-players-page">
               <h2 className="page-title">All Players</h2>
               {genders()}
-              <p className="players-count">
-                Showing {players.length} {gender} player
-                {players.length !== 1 ? "s" : ""}
+              <label className="player-search">
+                Search by name or player number
+                <input
+                  type="search"
+                  value={playerSearch}
+                  onChange={(event) => setPlayerSearch(event.target.value)}
+                />
+              </label>
+              <p className="players-count" role="status">
+                Showing {matchingPlayers.length} {gender} player
+                {matchingPlayers.length !== 1 ? "s" : ""}
               </p>
               <div className="players-grid">
-                {players.slice().sort((a, b) => a.number - b.number)
+                {matchingPlayers.sort((a, b) => a.number - b.number)
                   .map((p) => (
                     <article key={p.id} className="player-card">
                       <div className="player-photo-container">
@@ -209,9 +226,9 @@ export default function LegacyPublic({
                     </article>
                   ))}
               </div>
-              {!players.length && (
+              {!matchingPlayers.length && (
                 <div className="loading-container">
-                  No {gender} players found.
+                  {search ? "No players match your search." : `No ${gender} players found.`}
                 </div>
               )}
             </div>

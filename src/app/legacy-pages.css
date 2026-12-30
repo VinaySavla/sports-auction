@@ -48,6 +48,23 @@
   background: #e5e7eb;
 }
 
+.legacy-public .legacy-players-view .player-search {
+  display: grid;
+  gap: 6px;
+  max-width: 24rem;
+  margin: 0 auto 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.legacy-public .legacy-players-view .player-search input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #64748b;
+  border-radius: 8px;
+  font: inherit;
+}
+
 .legacy-public .legacy-players-view .players-count {
   text-align: center;
   color: #666;
