@@ -43,12 +43,11 @@ export default function LegacyPublic({
   const players = state.players.filter((p) => p.competition === gender);
   const search = playerSearch.trim().toLowerCase();
   const searchByNumber = /^\d+$/.test(search);
-  const matchingPlayers = players.filter(
-    (player) =>
-      searchByNumber
-        ? player.number === Number(search)
-        : player.name.toLowerCase().includes(search),
-  );
+  const matchesSearch = (player: Player) =>
+    searchByNumber
+      ? player.number === Number(search)
+      : player.name.toLowerCase().includes(search);
+  const matchingPlayers = players.filter(matchesSearch);
   const current = players.find((p) => p.id === c.currentPlayerId)
     ?? state.players.find((p) => p.status === "current");
   const liveCompetition = state.competitions.find((competition) => competition.id === current?.competition) ?? c;
@@ -135,6 +134,17 @@ export default function LegacyPublic({
         : players.filter(
             (p) => p.status === "pending" || p.status === "current",
           );
+  const matchingSelected = selected.filter(matchesSearch);
+  const searchField = (
+    <label className="player-search">
+      Search by name or player number
+      <input
+        type="search"
+        value={playerSearch}
+        onChange={(event) => setPlayerSearch(event.target.value)}
+      />
+    </label>
+  );
   return (
     <div className="legacy-public">
       <TournamentHeader />
@@ -194,14 +204,7 @@ export default function LegacyPublic({
             <div className="all-players-page">
               <h2 className="page-title">All Players</h2>
               {genders()}
-              <label className="player-search">
-                Search by name or player number
-                <input
-                  type="search"
-                  value={playerSearch}
-                  onChange={(event) => setPlayerSearch(event.target.value)}
-                />
-              </label>
+              {searchField}
               <p className="players-count" role="status">
                 Showing {matchingPlayers.length} {gender} player
                 {matchingPlayers.length !== 1 ? "s" : ""}
@@ -245,13 +248,14 @@ export default function LegacyPublic({
                     : view === "unsold"
                       ? "Unsold Players"
                       : "Yet to Auction Players"}{" "}
-                  ({selected.length})
+                  ({matchingSelected.length})
                 </h2>
+                {searchField}
                 <div className="legacy-table-scroll">
                   <table className="players-table">
                     <thead>
                       <tr>
-                        <th>#</th>
+                        <th>Player No.</th>
                         <th>Player Name</th>
                         <th>Photo</th>
                         {view === "sold" && <th>Team</th>}
@@ -259,9 +263,9 @@ export default function LegacyPublic({
                       </tr>
                     </thead>
                     <tbody>
-                      {selected.map((p, i) => (
+                      {matchingSelected.map((p) => (
                         <tr key={p.id}>
-                          <td>{i + 1}</td>
+                          <td>{p.number}</td>
                           <td>
                             <Link href={href(`/players/${p.id}`)}>
                               {p.name}
@@ -287,8 +291,10 @@ export default function LegacyPublic({
                     </tbody>
                   </table>
                 </div>
-                {!selected.length && (
-                  <p className="legacy-empty">No {gender} players found.</p>
+                {!matchingSelected.length && (
+                  <p className="legacy-empty" role="status">
+                    {search ? "No players match your search." : `No ${gender} players found.`}
+                  </p>
                 )}
               </div>
             </div>

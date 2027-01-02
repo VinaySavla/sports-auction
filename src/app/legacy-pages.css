@@ -48,7 +48,7 @@
   background: #e5e7eb;
 }
 
-.legacy-public .legacy-players-view .player-search {
+.legacy-public .player-search {
   display: grid;
   gap: 6px;
   max-width: 24rem;
@@ -57,7 +57,7 @@
   font-weight: 600;
 }
 
-.legacy-public .legacy-players-view .player-search input {
+.legacy-public .player-search input {
   width: 100%;
   padding: 10px 12px;
   border: 1px solid #64748b;
